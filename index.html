@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Tino.fun — Mezclá a los Homeros</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="game.js"></script>
+<script defer src="intro.js"></script>
+</head>
+<body>
+<header class="topbar" inert><a href="./" class="brand">tino<span>.</span>fun</a><span class="game-title">Mezclá a los Homeros</span><div class="header-actions"><button id="replayIntro" class="replay-btn" title="Volver a ver la intro">▶ Intro</button><button id="sound" class="icon-btn" title="Sonido" aria-label="Desactivar sonido" aria-pressed="true">♪</button></div></header>
+<main class="workspace" inert>
+  <section id="board" class="board" aria-label="Tablero de fusiones">
+    <div class="board-tools"><span class="board-help" id="boardHelp">Arrastrá elementos acá y juntalos.</span><div class="tools"><button id="remove" disabled title="Eliminar elemento seleccionado" aria-label="Eliminar seleccionado">Eliminar</button><button id="clear">Limpiar tablero</button></div></div>
+    <div class="board-items" id="boardItems"></div>
+    <div id="effect" class="effect-layer" aria-hidden="true"></div>
+    <div id="notice" class="notice hidden" role="status"></div>
+  </section>
+  <aside class="inventory" aria-label="Colección de elementos">
+    <div class="inventory-head"><div class="collection-title"><h1>Elementos</h1><strong id="count">2 / 12</strong></div><div class="progress-track"><div id="progress"></div></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar elementos..." aria-label="Buscar elementos"></label></div>
+    <div class="element-list" id="elements"></div>
+    <div class="inventory-foot"><button id="reset" class="subtle">Reiniciar progreso</button></div>
+  </aside>
+</main>
+<dialog id="resetDialog"><h2>¿Reiniciar el juego?</h2><p>Vas a perder los elementos que descubriste y las copias del tablero.</p><div><button id="cancelReset" class="secondary">Cancelar</button><button id="confirmReset" class="danger">Reiniciar</button></div></dialog>
+<section id="intro" class="intro-screen" aria-label="Introducción del juego" aria-modal="true" role="dialog">
+  <div class="intro-frame">
+    <video id="introVideo" preload="auto" playsinline disablepictureinpicture src="assets/INTRO.mp4" aria-label="Video de introducción"></video>
+    <div id="introPrompt" class="intro-prompt">
+      <div class="intro-prompt-inner">
+        <div class="intro-brand">tino<span>.</span>fun</div>
+        <h1>Mezclá a los Homeros</h1>
+        <button id="playIntro" class="intro-play">▶ Reproducir intro</button>
+        <p id="introMessage" aria-live="polite">Activá el video para comenzar con sonido.</p>
+      </div>
+    </div>
+  </div>
+  <div class="intro-footer">
+    <div class="intro-progress" aria-hidden="true"><div id="introProgress"></div></div>
+    <button id="skipIntro" class="intro-skip">Saltar intro <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</body>
+</html>
