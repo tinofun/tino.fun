@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloverPanel — Tu Aternos Propio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0d1117] text-gray-100 min-h-screen font-sans">
+  <div class="flex min-h-screen">
+    <!-- Sidebar tipo Aternos -->
+    <aside class="w-64 bg-[#161b22] border-r border-gray-800 p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-black">C</div>
+          <div>
+            <h1 class="font-bold text-lg leading-tight">CloverPanel</h1>
+            <p class="text-xs text-gray-400">Host Local + GitHub</p>
+          </div>
+        </div>
+        <nav class="space-y-2 text-sm">
+          <button class="w-full text-left px-3 py-2 rounded-lg bg-emerald-500/10 text-emerald-400 font-medium">⚡ Panel Principal</button>
+          <a href="https://playit.gg/account" target="_blank" class="block px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300">🌐 Playit.gg (Túneles)</a>
+          <a href="https://github.com/new" target="_blank" class="block px-3 py-2 rounded-lg hover:bg-gray-800 text-gray-300">🐙 Subir a GitHub</a>
+        </nav>
+      </div>
+      <div class="text-xs text-gray-500 border-t border-gray-800 pt-4">
+        PC Base: Ryzen 5 4600G<br/>RAM Total: 16 GB
+      </div>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="flex-1 p-6 md:p-10 max-w-4xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold">Mi Servidor de Minecraft</h2>
+          <p class="text-gray-400 text-sm">Configura tu IP personalizada, RAM y genera los archivos listos para arrancar.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 w-fit">● Listo para configurar</span>
+      </div>
+
+      <!-- Tarjeta de IP Personalizada -->
+      <div class="bg-[#161b22] border border-gray-800 rounded-xl p-5 mb-6">
+        <label class="block text-sm text-gray-400 mb-2">Tu IP Personalizada (o la de Playit.gg)</label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="customIp" type="text" value="cloversmp.gl.joinmc.link" class="flex-1 bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-2 text-emerald-400 font-mono focus:outline-none focus:border-emerald-500" />
+          <button onclick="copiarIp()" class="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-semibold transition">Copiar IP</button>
+        </div>
+        <p id="ipFeedback" class="text-xs text-emerald-400 mt-2 hidden">¡IP copiada al portapapeles!</p>
+      </div>
+
+      <!-- Ajustes de Hardware -->
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-[#161b22] border border-gray-800 rounded-xl p-5">
+          <div class="flex justify-between mb-2">
+            <label class="text-sm font-medium">RAM asignada</label>
+            <span id="ramVal" class="text-emerald-400 font-bold">6 GB</span>
+          </div>
+          <input id="ram" type="range" min="2" max="12" value="6" oninput="actualizar()" class="w-full accent-emerald-500" />
+          <p class="text-xs text-gray-400 mt-2">Recomendado: entre 4 GB y 8 GB para dejar memoria libre a Windows y al juego.</p>
+        </div>
+
+        <div class="bg-[#161b22] border border-gray-800 rounded-xl p-5 space-y-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Software</label>
+            <select id="software" onchange="actualizar()" class="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-3 py-2 text-sm">
+              <option value="paper">PaperMC (Plugins + Mejor rendimiento)</option>
+              <option value="fabric">Fabric (Mods ligeros)</option>
+              <option value="vanilla">Vanilla (Oficial)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Puerto local</label>
+            <input id="port" type="number" value="25565" oninput="actualizar()" class="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Archivo start.bat -->
+      <div class="bg-[#161b22] border border-gray-800 rounded-xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold">start.bat (Generado automáticamente)</h3>
+          <button onclick="descargarBat()" class="px-4 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm font-medium">⬇ Descargar start.bat</button>
+        </div>
+        <pre id="batPreview" class="bg-[#0d1117] border border-gray-800 rounded-lg p-4 text-xs text-gray-300 overflow-x-auto font-mono"></pre>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function actualizar() {
+      const ram = document.getElementById('ram').value;
+      const software = document.getElementById('software').value;
+      document.getElementById('ramVal').textContent = ram + ' GB';
+      const jar = software === 'paper' ? 'paper.jar' : software === 'fabric' ? 'fabric-server.jar' : 'server.jar';
+      document.getElementById('batPreview').textContent =
+`@echo off
+title CloverSMP - Servidor Local
+java -Xms${ram}G -Xmx${ram}G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -jar ${jar} nogui
+pause`;
+    }
+    function copiarIp() {
+      navigator.clipboard.writeText(document.getElementById('customIp').value);
+      const fb = document.getElementById('ipFeedback');
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 2000);
+    }
+    function descargarBat() {
+      const blob = new Blob([document.getElementById('batPreview').textContent], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'start.bat';
+      a.click();
+    }
+    actualizar();
+  </script>
+</body>
+</html>
